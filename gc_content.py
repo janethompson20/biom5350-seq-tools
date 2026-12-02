@@ -42,7 +42,7 @@ def main():
         print(__doc__)
         sys.exit(1)
     for name, seq in read_fasta(sys.argv[1]):
-        print(f"{name}\tGC = {100 * gc_content(seq):.1f}%; Sequence length = {seq_length(seq)} nts")
+        print(f"{name}\tGC = {100 * gc_content(seq):.1f}%; AT = {100 - (100 * gc_content(seq)):.1f}%; Sequence length = {seq_length(seq)} nts")
 
 
 if __name__ == "__main__":
