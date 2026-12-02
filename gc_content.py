@@ -32,13 +32,17 @@ def gc_content(seq):
         return 0.0
     return sum(b in "GC" for b in counted) / len(counted)
 
+def seq_length(seq):
+    length = len(seq)
+    return length
+
 
 def main():
     if len(sys.argv) != 2:
         print(__doc__)
         sys.exit(1)
     for name, seq in read_fasta(sys.argv[1]):
-        print(f"{name}\tGC = {100 * gc_content(seq):.1f}%")
+        print(f"{name}\tGC = {100 * gc_content(seq):.1f}%; Sequence length = {seq_length(seq)} nts")
 
 
 if __name__ == "__main__":
