@@ -36,14 +36,22 @@ def seq_length(seq):
     length = len(seq)
     return length
 
+def mean_gc(sequences):    
+    return sum(gc_content(seq) for seq in sequences) / len(sequences)
+    
 
 def main():
     if len(sys.argv) != 2:
         print(__doc__)
         sys.exit(1)
+    sequences = []
     for name, seq in read_fasta(sys.argv[1]):
+        sequences.append(seq)
         print(f"{name}\tGC = {100 * gc_content(seq):.1f}%; AT = {100 - (100 * gc_content(seq)):.1f}%; Sequence length = {seq_length(seq)} nts")
-
+    print(f"Mean GC%: {100 * mean_gc(sequences):.1f}%")
+           
 
 if __name__ == "__main__":
     main()
+    
+
